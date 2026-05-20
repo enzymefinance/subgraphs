@@ -1,5 +1,10 @@
 import { Address } from '@graphprotocol/graph-ts';
-import { OrderIdAdded, OrderIdRemoved, ReferenceIdAdded, ReferenceIdRemoved } from '../../generated/contracts/AliceV2PositionLib4Events';
+import {
+  OrderIdAdded,
+  OrderIdRemoved,
+  ReferenceIdAdded,
+  ReferenceIdRemoved,
+} from '../../generated/contracts/AliceV2PositionLib4Events';
 import { AliceV2Order } from '../../generated/schema';
 import { useAliceV2Order, useAliceV2Position } from '../../entities/AliceV2Position';
 import { ensureAsset } from '../../entities/Asset';
