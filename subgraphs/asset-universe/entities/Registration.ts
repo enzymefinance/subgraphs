@@ -69,6 +69,6 @@ export function removePrimitiveRegistration(release: Release, asset: Asset, even
   registration.updated = event.block.timestamp.toI32();
   registration.save();
 
-  // Record the change with.
+  // Record the change.
   recordRegistrationChange(release, asset, registration, 'REMOVED', event);
 }
