@@ -80,7 +80,7 @@ export function trackLiquityDebtPosition(id: string): void {
   if (collateral.value0.length === 0) {
     ldp.collateralBalance = ZERO_BD;
   } else {
-    // there is only single collateral asset (WETH)
+    // there is only a single collateral asset (WETH)
     let collateralAmount = collateral.value1[0];
     let collateralAsset = ensureAsset(wethTokenAddress);
     ldp.collateralBalance = toBigDecimal(collateralAmount, collateralAsset.decimals);
@@ -91,7 +91,7 @@ export function trackLiquityDebtPosition(id: string): void {
   if (borrowed.value0.length === 0) {
     ldp.borrowedBalance = ZERO_BD;
   } else {
-    // there is only single borrowed asset (LUSD)
+    // there is only a single borrowed asset (LUSD)
     let borrowedAmount = borrowed.value1[0];
     let borrowedAsset = ensureAsset(lusdAddress);
     ldp.borrowedBalance = toBigDecimal(borrowedAmount, borrowedAsset.decimals);
