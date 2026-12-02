@@ -174,6 +174,23 @@ export const configure: Configurator<Variables> = (variables) => {
       functions: (abis) => [abis.ERC20Bytes.getFunction('symbol'), abis.ERC20Bytes.getFunction('name')],
     },
     {
+      name: 'Governance',
+      abis: {
+        InstructionInbox: 'abis/InstructionInbox.json',
+        VaultGovernor: 'abis/VaultGovernor.json',
+        GovernanceLock: 'abis/GovernanceLock.json',
+      },
+      functions: (abis) => [
+        abis.InstructionInbox.getFunction('fundToGovernance'),
+        abis.InstructionInbox.getFunction('fundToLock'),
+        abis.InstructionInbox.getFunction('fundToWrapper'),
+        abis.VaultGovernor.getFunction('quorum'),
+        abis.VaultGovernor.getFunction('quorumNumerator'),
+        abis.VaultGovernor.getFunction('quorumDenominator'),
+        abis.GovernanceLock.getFunction('getPastTotalSupply'),
+      ],
+    },
+    {
       name: 'External',
       abis: {
         AliceOrderManager: 'abis/external/IAliceOrderManager.json',
@@ -274,6 +291,9 @@ export const configure: Configurator<Variables> = (variables) => {
     ...v2.templates.map((item) => ({ ...item, version: 2 })),
     ...v3.templates.map((item) => ({ ...item, version: 3 })),
     ...v4.templates.map((item) => ({ ...item, version: 4 })),
+    // One per vault, started from FundCreationInitiated: the inbox deploys the
+    // vault's governor in the same transaction and emits no event naming it.
+    { name: 'VaultGovernor' },
   ];
 
   return {

@@ -1,0 +1,85 @@
+[
+  {
+    "type": "event",
+    "name": "ProposalCreated",
+    "anonymous": false,
+    "inputs": [
+      { "name": "proposalId", "type": "uint256", "indexed": false },
+      { "name": "proposer", "type": "address", "indexed": false },
+      { "name": "targets", "type": "address[]", "indexed": false },
+      { "name": "values", "type": "uint256[]", "indexed": false },
+      { "name": "signatures", "type": "string[]", "indexed": false },
+      { "name": "calldatas", "type": "bytes[]", "indexed": false },
+      { "name": "voteStart", "type": "uint256", "indexed": false },
+      { "name": "voteEnd", "type": "uint256", "indexed": false },
+      { "name": "description", "type": "string", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "VoteCast",
+    "anonymous": false,
+    "inputs": [
+      { "name": "voter", "type": "address", "indexed": true },
+      { "name": "proposalId", "type": "uint256", "indexed": false },
+      { "name": "support", "type": "uint8", "indexed": false },
+      { "name": "weight", "type": "uint256", "indexed": false },
+      { "name": "reason", "type": "string", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "VoteCastWithParams",
+    "anonymous": false,
+    "inputs": [
+      { "name": "voter", "type": "address", "indexed": true },
+      { "name": "proposalId", "type": "uint256", "indexed": false },
+      { "name": "support", "type": "uint8", "indexed": false },
+      { "name": "weight", "type": "uint256", "indexed": false },
+      { "name": "reason", "type": "string", "indexed": false },
+      { "name": "params", "type": "bytes", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "ProposalCanceled",
+    "anonymous": false,
+    "inputs": [{ "name": "proposalId", "type": "uint256", "indexed": false }]
+  },
+  {
+    "type": "event",
+    "name": "ProposalQueued",
+    "anonymous": false,
+    "inputs": [
+      { "name": "proposalId", "type": "uint256", "indexed": false },
+      { "name": "etaSeconds", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "ProposalExecuted",
+    "anonymous": false,
+    "inputs": [{ "name": "proposalId", "type": "uint256", "indexed": false }]
+  },
+  {
+    "type": "function",
+    "name": "quorum",
+    "stateMutability": "view",
+    "inputs": [{ "name": "timepoint", "type": "uint256" }],
+    "outputs": [{ "name": "", "type": "uint256" }]
+  },
+  {
+    "type": "function",
+    "name": "quorumNumerator",
+    "stateMutability": "view",
+    "inputs": [{ "name": "timepoint", "type": "uint256" }],
+    "outputs": [{ "name": "", "type": "uint256" }]
+  },
+  {
+    "type": "function",
+    "name": "quorumDenominator",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256" }]
+  }
+]

@@ -1,4 +1,5 @@
 import { useVault } from '../entities/Vault';
+import { createVaultGovernance } from '../entities/VaultGovernance';
 import {
   CrossChainMessageReceived,
   ExecutionRevertedEvent,
@@ -18,6 +19,8 @@ export function handleFundCreationInitiated(event: FundCreationInitiated): void 
   // The bound strategy comes from the Supra bind/unbind events, not from this event's strategyId.
   vault.fundCreator = event.transaction.from;
   vault.save();
+
+  createVaultGovernance(event.address, event.params.vaultAddress);
 }
 
 // Inbound cross-chain message on Ethereum. `messageId` pairs back to the Supra

@@ -2702,6 +2702,75 @@ type QueueStateQueriedEvent @entity(immutable: true) {
   txHash: Bytes!
 }
 
+# Vault governance — one OpenZeppelin Governor per vault, counting For / Against /
+# Abstain, with For + Abstain toward quorum. The governor, its lock (the voting
+# token) and the wrapper holders lock are read from InstructionInbox when the
+# vault is created; the same transaction deploys them.
+type VaultGovernance @entity(immutable: false) {
+  id: ID! # governor address
+  vault: Vault!
+  # Null when the inbox read failed — never a zero address standing in for one.
+  lock: Bytes
+  wrapper: Bytes
+  # The wrapper's own symbol and decimals — every vote amount is in its units.
+  # Null when the read failed.
+  wrapperSymbol: String
+  wrapperDecimals: Int
+  proposals: [GovernanceProposal!]! @derivedFrom(field: "governance")
+}
+
+type GovernanceProposal @entity(immutable: false) {
+  id: ID! # `${governor}-${proposalId}`
+  governance: VaultGovernance!
+  vault: Vault!
+  proposalId: BigInt!
+  proposer: Bytes!
+  targets: [Bytes!]!
+  values: [BigInt!]!
+  calldatas: [Bytes!]!
+  description: String!
+  # Governor clock is the block number: voting opens after `voteStart` (the
+  # snapshot block) and still accepts votes in `voteEnd`.
+  voteStart: BigInt!
+  voteEnd: BigInt!
+  # Running totals of VoteCast / VoteCastWithParams weights, in wrapper units.
+  forVotes: BigInt!
+  againstVotes: BigInt!
+  abstainVotes: BigInt!
+  # An account votes once, so this is the number of votes cast.
+  votersCount: Int!
+  # Fixed once the snapshot block has passed, so they are read once, by the first
+  # event after it. Null until then — a proposal nobody voted on keeps them null.
+  quorum: BigInt
+  quorumNumerator: BigInt
+  quorumDenominator: BigInt
+  lockedSupplyAtSnapshot: BigInt
+  canceled: Boolean!
+  canceledAt: BigInt
+  queued: Boolean!
+  queuedAt: BigInt
+  eta: BigInt # timestamp the timelock allows execution from
+  executed: Boolean!
+  executedAt: BigInt
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  creationTransaction: Bytes!
+  votes: [GovernanceVote!]! @derivedFrom(field: "proposal")
+}
+
+type GovernanceVote @entity(immutable: true) {
+  id: ID! # `${governor}-${proposalId}-${voter}`
+  proposal: GovernanceProposal!
+  voter: Bytes!
+  support: Int! # 0 Against, 1 For, 2 Abstain
+  weight: BigInt!
+  reason: String!
+  params: Bytes # VoteCastWithParams only
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transaction: Bytes!
+}
+
 # Hypernova.MessagePosted — outbound Eth→Supra message carrying messageIdB. The
 # backend joins it by txHash to the settle/handle tx, then writes messageIdB
 # onto the operation so the Supra reply leg can pair to it.

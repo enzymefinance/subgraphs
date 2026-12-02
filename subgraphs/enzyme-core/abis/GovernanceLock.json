@@ -1,0 +1,9 @@
+[
+  {
+    "type": "function",
+    "name": "getPastTotalSupply",
+    "stateMutability": "view",
+    "inputs": [{ "name": "timepoint", "type": "uint256" }],
+    "outputs": [{ "name": "", "type": "uint256" }]
+  }
+]
