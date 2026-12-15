@@ -186,7 +186,7 @@ type Vault @entity(immutable: false) {
   reconfigurations: [Reconfiguration!]! @derivedFrom(field: "vault")
   sharesChanges: [SharesChange!]! @derivedFrom(field: "vault")
   depositors: [VaultDepositor!]! @derivedFrom(field: "vault")
-  userDepositors: [UserVaultPosition!]! @derivedFrom(field: "vault")
+  userDepositors: [UserVaultDepositor!]! @derivedFrom(field: "vault")
 
   vaultActivity: [VaultActivity!]! @derivedFrom(field: "vault")
 }
@@ -2465,6 +2465,21 @@ type UserVaultPosition @entity(immutable: false) {
   firstSeenBlock: BigInt!
   lastUpdatedBlock: BigInt!
   activity: [UserVaultActivity!]! @derivedFrom(field: "position")
+}
+
+# One record per (vault, user) that has deposited through the wrapper
+# (wrapper.Deposited, which a direct deposit and a queued one both emit). It
+# backs `Vault.userDepositorCount` and `Vault.userDepositors`: an address that
+# only RECEIVED shares by transfer — a governance lock contract, a gift — has a
+# UserVaultPosition but is no depositor. Never removed, so a user who redeems
+# everything is still counted.
+
+type UserVaultDepositor @entity(immutable: false) {
+  id: ID! # `${vault}-${user}`
+  vault: Vault!
+  user: Bytes!
+  firstDepositBlock: BigInt!
+  lastUpdatedBlock: BigInt! # block of the user's latest deposit
 }
 
 # Append-only activity log used by the Portfolio Activity tab. One row per

@@ -6,7 +6,6 @@ import {
   UserVaultActivity,
   UserVaultActivityCount,
   UserVaultPosition,
-  Vault,
 } from '../generated/schema';
 
 export function userVaultPositionId(user: Address, wrapper: Address): string {
@@ -32,12 +31,6 @@ export function ensureUserVaultPosition(user: Address, wrapper: Address, event: 
     position.wrapper = wrapper;
     position.vault = vaultId;
     position.firstSeenBlock = event.block.number;
-
-    let vault = Vault.load(vaultId);
-    if (vault != null) {
-      vault.userDepositorCount = vault.userDepositorCount.plus(BigInt.fromI32(1));
-      vault.save();
-    }
   }
 
   position.lastUpdatedBlock = event.block.number;

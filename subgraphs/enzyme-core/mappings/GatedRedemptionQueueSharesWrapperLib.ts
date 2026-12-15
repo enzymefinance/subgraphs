@@ -61,6 +61,7 @@ import {
   consumeRedemptionCancelledPending,
   removeUserVaultActivity,
 } from '../entities/UserVaultPosition';
+import { trackUserVaultDepositor } from '../entities/UserVaultDepositor';
 import { createAssetAmount } from '../entities/AssetAmount';
 import {
   createVaultDepositTransaction,
@@ -217,6 +218,7 @@ export function handleDeposited(event: Deposited): void {
   if (vaultDepositorWithFlag.isFirstDeposit) {
     vault.depositorCount = vault.depositorCount.plus(BigInt.fromI32(1));
   }
+  trackUserVaultDepositor(event.params.user, vault, event);
   vault.totalDeposited = vault.totalDeposited.plus(depositAmount);
   vault.save();
 
