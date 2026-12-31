@@ -9,5 +9,12 @@
     "prettier": "^2.5.1"
   },
   "prettier": "@enzymefinance/prettier-config",
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@10.11.0",
+  "pnpm": {
+    "overrides": {
+      "@ethersproject/providers>ws": "^7.5.16",
+      "jayson>ws": "^7.5.16",
+      "viem>ws": "^8.23.4"
+    }
+  }
 }
