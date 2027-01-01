@@ -17,6 +17,7 @@ import { ethereumDev } from './contexts/ethereum-dev';
 import { polygon } from './contexts/polygon';
 import { sepolia } from './contexts/sepolia';
 import { sepoliaDevnet } from './contexts/sepolia-devnet';
+import { sepoliaDevnetLatest } from './contexts/sepolia-devnet-latest';
 import { testnet } from './contexts/testnet';
 
 export interface Variables {
@@ -85,6 +86,7 @@ export const contexts: Contexts<Variables> = {
   polygon,
   sepolia,
   'sepolia-devnet': sepoliaDevnet,
+  'sepolia-devnet-latest': sepoliaDevnetLatest,
   testnet,
 };
 
